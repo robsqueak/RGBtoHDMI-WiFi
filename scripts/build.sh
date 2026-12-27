@@ -32,7 +32,9 @@ trap cleanup EXIT
 
 if [ "${BUILD_IN_DOCKER:-}" = "1" ] || { [ "${BUILD_IN_DOCKER:-}" != "0" ] && ! command -v arm-none-eabi-gcc >/dev/null 2>&1; }; then
     echo "build.sh: using Docker (debian:bookworm-slim)"
-    docker run --rm -v "$WT:/work" -w /work/src/scripts debian:bookworm-slim sh -c '
+    # Mount the repo at its own absolute path too: the worktree .git
+    # pointer and commondir use host absolute paths.
+    docker run --rm -v "$WT:/work" -v "$PWD:$PWD" -w /work/src/scripts debian:bookworm-slim sh -c '
         set -e
         apt-get update -qq && apt-get install -y -qq gcc-arm-none-eabi cmake make rsync xxd zip python3 file git >/dev/null
         # Worktree is owned by the host user; without this, the
