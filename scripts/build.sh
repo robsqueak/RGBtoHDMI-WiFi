@@ -35,11 +35,10 @@ if [ "${BUILD_IN_DOCKER:-}" = "1" ] || { [ "${BUILD_IN_DOCKER:-}" != "0" ] && ! 
     docker run --rm -v "$WT:/work" -w /work/src/scripts debian:bookworm-slim sh -c '
         set -e
         apt-get update -qq && apt-get install -y -qq gcc-arm-none-eabi cmake make rsync xxd zip python3 file git >/dev/null
-        # Worktree is owned by the host user; without this, version.sh's
-        # git rev-parse fails and kernels embed an empty commit ID.
-        git config --global --add safe.directory '*'
+        # Worktree is owned by the host user; without this, the
+        # version.sh git rev-parse fails and kernels embed an empty commit ID.
+        git config --global --add safe.directory "*"
         arm-none-eabi-gcc --version | head -1; cmake --version | head -1
-        for M in '"$TARGET"' ; do :; done
         build_one() {
             ./clobber.sh >/dev/null 2>&1 || true
             cmake -G "Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE="../toolchain-arm-none-eabi-$1.cmake" ../ >/dev/null
