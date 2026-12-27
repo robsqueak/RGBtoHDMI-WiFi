@@ -156,10 +156,10 @@ int wifi_http_handle(const uint8_t *req, size_t req_len,
                 b ? (int)b->state : 0, b ? b->rssi_dbm : 0,
                 status ? status->video_width : 0, status ? status->video_height : 0,
                 status ? status->video_bpp : 0, status ? status->sync_detected : 0,
-                status ? status->uptime_s : 0,
-                (status && status->shot) ? status->shot->requests : 0,
-                (status && status->shot) ? status->shot->successes : 0,
-                (status && status->shot) ? status->shot->failures : 0,
+                (unsigned)(status ? status->uptime_s : 0),
+                (unsigned)((status && status->shot) ? status->shot->requests : 0),
+                (unsigned)((status && status->shot) ? status->shot->successes : 0),
+                (unsigned)((status && status->shot) ? status->shot->failures : 0),
                 (status && status->shot) ? status->shot->last_error : 0);
         }
         return send_text(resp, resp_cap, 200, "OK", "application/json", body, strlen(body));
