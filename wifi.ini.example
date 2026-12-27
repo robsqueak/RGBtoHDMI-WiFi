@@ -1,0 +1,22 @@
+# RGBtoHDMI Wi-Fi screenshot configuration.
+# Copy this file to the root of the SD card as wifi.ini and edit it.
+# Networking is DISABLED by default. Do not commit a real wifi.ini
+# (it contains your Wi-Fi password and HTTP token) to Git.
+#
+# The firmware reads wifi.ini once at boot. If it is missing, invalid
+# or disabled, normal RGBtoHDMI capture continues unchanged.
+
+[wifi]
+enabled=0
+ssid=YOUR_WIFI_SSID
+password=YOUR_WIFI_PASSWORD
+country=GB
+hostname=rgb2hdmi
+
+[http]
+enabled=1
+port=80
+token=REPLACE_WITH_RANDOM_TOKEN
+
+[diagnostics]
+enabled=0
