@@ -13,7 +13,8 @@ fallback: `BUILD_IN_DOCKER=0 ./scripts/build.sh`.
 
 Baseline evidence (2026-12-27): at `10806799`, `kernelrpiA.img`
 SHA-256 `7c396268b2ef2e801443fc834b590f0eab137236b6ad098bc9f5dcf6c4a67844`
-(2.6 MB). With Wi-Fi code at `376b4908`: `kernelrpi.img`
-`8de5a3861854935f7d736f912cd069f2a27967d14fc6e00001206c10a33490a3`,
-`kernelrpiA.img` `8f4f688d52273b3ba3aa2ec95b0a0fe68f62c10830845169741aa8d90d19b86b`.
-Binary equivalence with official upstream releases was not claimed.
+(2.6 MB). Wi-Fi release build at `c29dbf97`: `kernelrpi.img`
+`99fe642d919260ef731ed3328c1bffaba2b93343ea8590fe756bb1b1ad09eea8`,
+`kernelrpiA.img` `eb735c7c501241674800b760483e5e084c00c393b388e4c541f953a453386640`
+(kernels embed `20261227 c29dbf97`). Binary equivalence with official
+upstream releases was not claimed.
