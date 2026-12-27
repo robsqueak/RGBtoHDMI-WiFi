@@ -140,6 +140,12 @@ file( GLOB core_files
     # FaTFS needs the rpi-systemtimer package
     rpi-systimer.c
     rpi-systimer.h
+    # Wi-Fi screenshot subsystem (fail-open; see docs/ARCHITECTURE.md)
+    wifi/wifi_config.c
+    wifi/wifi_backend_none.c
+    wifi/wifi_screenshot.c
+    wifi/wifi_http.c
+    wifi/wifi_service.c
     # Xilinx Embedded CPLD programming
     jtag/lenval.c
     jtag/lenval.h

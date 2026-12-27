@@ -24,6 +24,7 @@
 #include "cpld_null.h"
 #include "geometry.h"
 #include "filesystem.h"
+#include "wifi/wifi_service.h"
 #include "rgb_to_fb.h"
 #include "jtag/update_cpld.h"
 #include "vid_cga_comp.h"
@@ -3265,6 +3266,9 @@ void rgb_to_hdmi_main() {
    log_info("modeset = %d", modeset);
    // Default to capturing indefinitely
    ncapture = -1;
+   // Wi-Fi screenshot subsystem: fail-open, no-op unless wifi.ini enables it
+   // and a usable WLAN backend is linked. Never blocks capture.
+   wifi_service_init();
    int keycount = key_press_reset();
    log_info("Keycount = %d", keycount);
 
@@ -3584,6 +3588,9 @@ void rgb_to_hdmi_main() {
          log_debug("Entering rgb_to_fb, flags=%08x", flags);
          result = rgb_to_fb(capinfo, flags);
          log_debug("Leaving rgb_to_fb, result=%04x", result);
+         // Between capture calls only: service a pending Wi-Fi screenshot
+         // request from the just-completed frame. No-op when inactive.
+         wifi_service_poll_between_frames(capinfo);
          capinfo->palette_control = old_palette_control;
          flags = old_flags;
 
